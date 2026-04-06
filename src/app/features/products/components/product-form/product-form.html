@@ -1,0 +1,26 @@
+<div class="product-form">
+  <h2>{{ id ? 'Edit' : 'Create' }}</h2>
+  <form nz-form [nzSize]="size()">
+    <nz-form-item>
+      <nz-form-label>Name</nz-form-label>
+      <nz-form-control>
+        <input nz-input name="name" [(ngModel)]="data.name" placeholder="Name" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Price</nz-form-label>
+      <nz-form-control>
+        <nz-input-number name="price" [(ngModel)]="data.price" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label>Quantity</nz-form-label>
+      <nz-form-control>
+        <nz-input-number name="quantity" [(ngModel)]="data.quantity" />
+      </nz-form-control>
+    </nz-form-item>
+    <button nz-button nzType="primary" (click)="save()">Save</button>
+  </form>
+</div>
