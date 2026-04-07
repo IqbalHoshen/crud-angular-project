@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { NzButtonModule } from 'ng-zorro-antd/button';
-import { Product } from '../../../../core/services/product';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NzDividerModule } from 'ng-zorro-antd/divider';
 import { NzTableModule } from 'ng-zorro-antd/table';
+import { Product } from '../../../../core/services/product';
 
 @Component({
   selector: 'app-product-list',
@@ -14,26 +14,26 @@ import { NzTableModule } from 'ng-zorro-antd/table';
   styleUrl: './product-list.css',
 })
 export class ProductList implements OnInit {
-  list: any[] = [];
+  private s = inject(Product);
+  private r = inject(Router);
 
-  constructor(
-    private s: Product,
-    private r: Router,
-  ) {}
+  list = this.s.getAll();
 
   ngOnInit() {
     this.s.load();
-    this.list = this.s.getAll();
   }
 
   add() {
     this.r.navigate(['/form']);
   }
+
   edit(id: number) {
     this.r.navigate(['/form', id]);
   }
+
   del(id: number) {
-    this.s.delete(id);
-    this.list = this.s.getAll();
+    if (confirm('Delete this product?')) {
+      this.s.delete(id);
+    }
   }
 }
